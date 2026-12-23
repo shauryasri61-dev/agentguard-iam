@@ -1,0 +1,49 @@
+# Environment & Secrets (NEVER commit real secrets!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+jwks-private.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Dashboard (Phase 5)
+node_modules/
+dashboard/dist/
+npm-debug.log*
+
+# Terraform (Phase 6)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

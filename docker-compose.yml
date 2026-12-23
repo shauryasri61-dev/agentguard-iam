@@ -1,0 +1,26 @@
+# ==============================================================================
+# AgentGuard IAM — Local-First Docker Compose Stack
+# Phase 1: Starts the FastAPI Token Exchange Gateway on http://localhost:8000
+# Phase 2+: Uncomment/activate profiles for Keycloak IdP & PostgreSQL.
+# ==============================================================================
+
+services:
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: agentguard-gateway
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp

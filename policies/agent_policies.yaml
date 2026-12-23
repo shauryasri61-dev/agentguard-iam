@@ -1,0 +1,6 @@
+# AgentGuard IAM — Declarative Policy Bundle (Starter)
+# Full RBAC + ABAC deny-by-default evaluator is implemented in Phase 3.
+version: "1.0"
+default_effect: deny
+
+agents: []
