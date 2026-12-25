@@ -14,6 +14,8 @@ def test_root_returns_metadata(client: TestClient) -> None:
     body = resp.json()
     assert body["service"] == "AgentGuard IAM"
     assert body["health"] == "/health"
+    assert body["jwks"] == "/.well-known/jwks.json"
+    assert body["token_endpoint"] == "/api/v1/oauth/token"
 
 
 def test_health_endpoint_ok(client: TestClient) -> None:
@@ -21,7 +23,7 @@ def test_health_endpoint_ok(client: TestClient) -> None:
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["version"] == "0.1.0"
+    assert body["version"] == "0.2.0"
     assert "timestamp" in body
 
 
@@ -38,6 +40,8 @@ def test_readiness_endpoint_exposes_safe_config(client: TestClient) -> None:
     assert body["status"] == "ready"
     assert body["signing_algorithm"] == "RS256"
     assert body["token_ttl_seconds"] == 300
+    assert body["jwks_kid"] == "agentguard-key-1"
+    assert body["ephemeral_key"] is False
 
 
 def test_security_headers_and_request_id_present(client: TestClient) -> None:
@@ -56,8 +60,13 @@ def test_production_blocks_wildcard_cors() -> None:
         _ = cfg.cors_origin_list
 
 
-def test_production_hides_swagger_docs() -> None:
-    cfg = Settings(app_env="production", cors_origins="https://dashboard.example.com")
+def test_production_hides_swagger_docs(test_rsa_private_pem: str) -> None:
+    cfg = Settings(
+        app_env="production",
+        cors_origins="https://dashboard.example.com",
+        idp_provider="keycloak",
+        jwt_private_key_pem=test_rsa_private_pem,
+    )
     prod_client = TestClient(create_app(settings=cfg))
     assert prod_client.get("/docs").status_code == 404
 

@@ -3,7 +3,7 @@
 > **Zero-Trust Non-Human Identity (NHI) & Governance Gateway for AI Agents**
 > Replace hardcoded, over-privileged API keys with short-lived, downscoped, auditable tokens using **OAuth 2.0 Token Exchange (RFC 8693)**.
 
-![Version](https://img.shields.io/badge/version-v0.1.0-blue)
+![Version](https://img.shields.io/badge/version-v0.2.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -119,7 +119,7 @@ make security   # Bandit SAST scan
 ## Roadmap
 
 - [x] **Phase 1 (`v0.1.0`):** Repo architecture, hardened FastAPI skeleton, `/health` & `/ready`, structured JSON logs, non-root Docker, GitHub Actions CI (`ruff` + `pytest` + `Bandit` + `Trivy`), ADRs, Threat Model
-- [ ] **Phase 2 (`v0.2.0`):** RS256 JWKS endpoint + OAuth 2.0 Token Exchange (RFC 8693) with `sub`, `act`, `jti`, short TTL
+- [x] **Phase 2 (`v0.2.0`):** RS256 JWKS endpoint (`/.well-known/jwks.json`), OAuth 2.0 Token Exchange (RFC 8693) with nested `act` chains, `typ: at+jwt`, DPoP sender-constraint binding (`cnf.jkt`), `LocalDev` & `Keycloak` IdP adapters, and 8 automated attack-simulation tests
 - [ ] **Phase 3 (`v0.3.0`):** Policy-as-Code RBAC+ABAC engine (deny-by-default scope intersection) + immutable JSON audit trail
 - [ ] **Phase 4 (`v0.4.0`):** Anomaly detection (rate spikes, replay, out-of-scope attempts) + instant revocation kill switch
 - [ ] **Phase 5 (`v0.5.0`):** React + Vite + Tailwind monitoring dashboard + live free LLM agent demo (Groq)

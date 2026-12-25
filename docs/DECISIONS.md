@@ -42,3 +42,21 @@
 - **Context:** Security gateways must produce forensic-grade audit logs and defend against browser/proxy token caching and error leakage.
 - **Decision:** Emit UTC ISO-8601 single-line JSON logs carrying a `request_id` correlation ID (`ContextVar`), enforce `Cache-Control: no-store`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and disable Swagger docs + wildcard CORS when `APP_ENV=production`.
 - **Consequences:** Logs drop straight into Microsoft Sentinel, Splunk, or Cloud Logging with zero regex parsing.
+
+---
+
+## ADR-005: Asymmetric RS256 + RFC 9068 `at+jwt` + Public-Only JWKS
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** Downstream APIs/MCP tool servers need to verify AgentGuard tokens rapidly without sharing a symmetric secret (which enables token forgery if any downstream service is compromised) or calling back to the gateway on every request.
+- **Decision:** Enforce asymmetric signing (`RS256`/`ES256`), reject `alg: none` and `HS256` explicitly, stamp RFC 9068 header `typ: at+jwt` to prevent ID-token/access-token confusion, and expose only public RSA parameters (`n`, `e`) at `/.well-known/jwks.json`.
+- **Consequences:** Compromise of one downstream API cannot forge tokens; sub-5ms local verification; clean key rotation via `kid`.
+
+---
+
+## ADR-006: RFC 8693 `sub` + Nested `act` Claims & Optional DPoP (`cnf.jkt`)
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** AI workflows increasingly chain multiple agents (e.g., Planner Agent → Tool Agent). Traditional OAuth bearer tokens lose attribution of which agent performed an action and allow stolen tokens to be replayed from any machine.
+- **Decision:** Implement RFC 8693 Token Exchange preserving human identity in `sub` while nesting agent identities inside `act`, and support RFC 9449 DPoP proof-of-possession binding via RFC 7638 `cnf.jkt` thumbprints (toggleable via `REQUIRE_DPOP`).
+- **Consequences:** Full end-to-end forensic accountability across multi-agent hops and sender-constrained protection against bearer-token theft.

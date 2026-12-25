@@ -1,0 +1,35 @@
+{
+  "realm": "agentguard",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "agentguard-gateway",
+      "name": "AgentGuard IAM Gateway",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:8000/*", "http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@corp.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [],
+      "realmRoles": ["analyst"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "analyst", "description": "Standard employee analyst role" },
+      { "name": "admin", "description": "Privileged administrator role" }
+    ]
+  }
+}
